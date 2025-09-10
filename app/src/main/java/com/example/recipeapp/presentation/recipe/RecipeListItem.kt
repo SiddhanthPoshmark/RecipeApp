@@ -1,6 +1,6 @@
 package com.example.recipeapp.presentation.recipe
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -79,38 +79,29 @@ fun RecipeListItem(meal: Meal) {
                 text = getIngredients(meal)
             )
             Spacer(modifier = Modifier.padding(8.dp))
-
-            AnimatedVisibility(visible = expanded) {
-                Column {
-                    Text(
-                        text = "Instructions",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Text(
-                        text = meal.strInstructions ?: ""
-                    )
+            Column(modifier = Modifier.fillMaxWidth().animateContentSize()) {
+                if(expanded) {
+                    Column {
+                        Text(
+                            text = "Instructions",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = meal.strInstructions ?: ""
+                        )
+                    }
                 }
-            }
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            expanded = !expanded
-                        }) {
                 Icon(
                     imageVector = if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
                     contentDescription = "Clear",
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
-                        .align(
-                            Alignment.CenterHorizontally
-                        )
-
+                        .align(Alignment.CenterHorizontally)
+                        .clickable { expanded = !expanded }
+                        .padding(top = 8.dp)
                 )
             }
-
         }
     }
 }
