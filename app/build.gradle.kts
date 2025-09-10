@@ -44,6 +44,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.molecule)
     implementation(libs.moshi.kotlin)
     implementation(libs.retrofit)
     implementation( libs.converter.moshi)

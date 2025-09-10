@@ -27,6 +27,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,7 +52,6 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class RecipeFinder : ComponentActivity() {
 
-
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,7 +69,6 @@ class RecipeFinder : ComponentActivity() {
                 }
                 composable("composeScreen2") { Screen2() }
                 composable("composeScreen3") { Screen3() }
-
             }
         }
     }
@@ -169,7 +168,7 @@ fun BottomSheet(
 
 @Composable
 fun HomeScreen(viewModel: RecipeViewModel) {
-    val state by viewModel.state
+    val state by viewModel.state.collectAsState()
     when (state) {
         is RecipeViewState.Loading -> {
             LoadingScreen()
